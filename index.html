@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEASUM TRADING CO., LIMITED</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1c;
+      color: #e6e6e6;
+      overflow-x: hidden;
+    }
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #00b7ff;
+      text-shadow: 0 0 14px rgba(0,183,255,0.7);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s ease forwards 0.3s;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 650px;
+      color: #d0d0d0;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s ease forwards 0.6s;
+    }
+    .btn-primary {
+      margin-top: 25px;
+      padding: 14px 32px;
+      background: #00b7ff;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 0 18px rgba(0,183,255,0.4);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s ease forwards 0.9s;
+    }
+    .section {
+      padding: 70px 20px;
+      max-width: 960px;
+      margin: 70px auto;
+      background: #111827;
+      border-radius: 14px;
+      box-shadow: 0 0 18px rgba(0,183,255,0.15);
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s ease;
+    }
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section h2 {
+      font-size: 2.1rem;
+      color: #00b7ff;
+      margin-bottom: 20px;
+    }
+    .footer {
+      padding: 35px;
+      background: #0d1220;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>SEASUM TRADING CO., LIMITED</h1>
+    <p>Leading Supplier of Semiconductor Components — Reliability, Quality, Professionalism</p>
+    <a href="#about" class="btn-primary">Learn More</a>
+  </div>
+  <div id="about" class="section">
+    <h2>About Us</h2>
+    <p>SEASUM TRADING CO., LIMITED specializes in sourcing and supplying semiconductor chips for global markets. We deliver ICs, power management chips, logic components, memory products, and high-reliability semiconductor devices to meet industry-level demands.</p>
+  </div>
+  <div class="section">
+    <h2>Products</h2>
+    <p>Our semiconductor product line covers:</p>
+    <p>• Integrated Circuits (ICs)<br>
+       • Microcontrollers (MCUs)<br>
+       • PMIC – Power Management Chips<br>
+       • Digital & Analog Logic Chips<br>
+       • DRAM / Flash Memory<br>
+       • Sensors, RF Modules & More</p>
+  </div>
+  <div class="section">
+    <h2>Contact Us</h2>
+    <p><strong>Company:</strong> SEASUM TRADING CO., LIMITED</p>
+    <p><strong>Address:</strong> ROOM 701 UNIT 127 7/F TOWER B, NEW MANDARIN PLAZA, 14 SCIENCE MUSEUM ROAD, TSIM SHA TSUI, KL</p>
+    <p>Email: <a href="mailto:info@seasumtrading.com" style="color:#00b7ff; text-decoration:none;">info@seasumtrading.com</a></p>
+  </div>
+  <div class="section">
+    <h2>Email Us Directly</h2>
+    <p>If you have any inquiries about semiconductor chips, sourcing, cooperation, or technical specifications, feel free to send us a message.</p>
+    <form action="mailto:info@seasumtrading.com" method="post" enctype="text/plain" style="max-width:600px; margin:auto; text-align:left;">
+      <label>Name:</label><br>
+      <input type="text" name="name" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;"><br>
+      <label>Email:</label><br>
+      <input type="email" name="email" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;"><br>
+      <label>Message:</label><br>
+      <textarea name="message" rows="5" style="width:100%; padding:10px; margin:8px 0; border-radius:6px; border:none;"></textarea><br>
+      <button type="submit" style="padding:12px 26px; background:#00b7ff; color:white; border:none; border-radius:6px; cursor:pointer;">Send Email</button>
+    </form>
+  </div>
+  <div class="footer">
+    © 2025 SEASUM TRADING CO., LIMITED — Semiconductor Professional Supplier
+  </div>
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
